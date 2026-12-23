@@ -176,12 +176,11 @@
                     </div>
                 </div>
                 <div class="sobre-image">
-                    <!-- Substitua por uma foto do Eduardo ou da oficina -->
-                    <img src="imagens/oficina.jpg" alt="EG Estética Automotiva - Eduardo Lacerda" style="width: 100%; height: 500px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
-                    <!-- Se ainda não tiver a foto, deixe comentado e use o placeholder abaixo -->
-                    <!--<div class="image-placeholder">
+                    <!-- Para usar uma foto: salve em imagens/oficina.jpg e troque a div abaixo por
+                         <img src="imagens/oficina.jpg" alt="Oficina da EG Estética Automotiva"> -->
+                    <div class="image-placeholder">
                         <i class="fas fa-car"></i>
-                    </div>-->
+                    </div>
                 </div>
             </div>
         </div>
@@ -194,7 +193,8 @@
                 <h2 class="section-title">Galeria de Trabalhos</h2>
                 <p class="section-subtitle">Veja a qualidade dos nossos serviços</p>
             </div>
-            <div class="galeria-grid">
+            <div id="galeriaTopo" class="galeria-topo"></div>
+            <div class="galeria-grid" id="galeriaGrade">
                 <div class="galeria-item" onclick="openModal(this)">
                     <img src="imagens/009ce51e-d162-471f-9a1e-c735d6977dbf.jpeg" alt="Trabalho de Estética Automotiva" loading="lazy">
                     <div class="galeria-overlay">
@@ -702,7 +702,7 @@
                         <i class="fas fa-phone"></i>
                         <div>
                             <strong>Telefone / WhatsApp</strong>
-                            <p><a href="tel:+555195544752" style="color: rgba(255,255,255,0.9); text-decoration: none;">(51) 9 9554-4752</a></p>
+                            <p><a href="tel:+5551995544752" data-whats-tel data-whats-texto style="color: rgba(255,255,255,0.9); text-decoration: none;">(51) 9 9554-4752</a></p>
                         </div>
                     </div>
                     <div class="info-item">
@@ -729,7 +729,7 @@
                     <div class="social-links">
                         <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/5551995544752" class="social-link" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/5551995544752" data-whats-link="" class="social-link" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
                 <form class="contato-form" id="contatoForm">
@@ -737,7 +737,7 @@
                         <input type="text" name="nome" placeholder="Seu Nome" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" name="email" placeholder="Seu E-mail" required>
+                        <input type="email" name="email" placeholder="Seu E-mail (opcional)">
                     </div>
                     <div class="form-group">
                         <input type="tel" name="telefone" placeholder="Seu Telefone" required>
@@ -756,7 +756,8 @@
                     <div class="form-group">
                         <textarea name="mensagem" rows="5" placeholder="Sua Mensagem" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem</button>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+                    <p id="contatoAviso" class="contato-aviso" role="status"></p>
                 </form>
             </div>
         </div>
@@ -791,7 +792,7 @@
                 <div class="footer-col">
                     <h4>Contato</h4>
                     <ul>
-                        <li><i class="fas fa-phone"></i> (51) 9 9554-4752</li>
+                        <li><i class="fas fa-phone"></i> <span data-whats-texto>(51) 9 9554-4752</span></li>
                         <li><i class="fas fa-envelope"></i> contato@egestetica.com.br</li>
                         <li><i class="fas fa-map-marker-alt"></i> Lomba do Pinheiro - POA/RS</li>
                     </ul>
@@ -804,10 +805,12 @@
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/5551995544752?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20meu%20veículo." class="whatsapp-float" target="_blank" title="Fale conosco pelo WhatsApp">
+    <a href="https://wa.me/5551995544752?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20meu%20veículo." data-whats-link="Olá! Gostaria de solicitar um orçamento para meu veículo." class="whatsapp-float" target="_blank" rel="noopener" title="Fale conosco pelo WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>

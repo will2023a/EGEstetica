@@ -29,7 +29,8 @@ window.addEventListener('scroll', () => {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        const target = href.length > 1 && document.querySelector(href);
         if (target) {
             const offsetTop = target.offsetTop - 80;
             window.scrollTo({
@@ -98,7 +99,7 @@ document.querySelectorAll('.servico-card').forEach((card, index) => {
 
 document.querySelectorAll('.galeria-item').forEach((item, index) => {
     item.style.opacity = '0';
-    item.style.animationDelay = `${index * 0.1}s`;
+    item.style.animationDelay = `${(index % 4) * 0.1}s`;
     observer.observe(item);
 });
 
@@ -130,27 +131,6 @@ setInterval(() => {
     showTestimonial(currentTestimonial);
 }, 5000);
 
-// Form Submission
-const contatoForm = document.getElementById('contatoForm');
-
-contatoForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Get form data
-    const formData = new FormData(contatoForm);
-    const data = Object.fromEntries(formData);
-    
-    // Here you would typically send the data to a server
-    // For now, we'll just show an alert and reset the form
-    alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
-    contatoForm.reset();
-    
-    // Optional: Send to WhatsApp
-    // const message = `Nome: ${data.nome}\nEmail: ${data.email}\nTelefone: ${data.telefone}\nServiço: ${data.servico}\nMensagem: ${data.mensagem}`;
-    // const whatsappUrl = `https://wa.me/5500000000000?text=${encodeURIComponent(message)}`;
-    // window.open(whatsappUrl, '_blank');
-});
-
 // Add loading animation to service cards
 document.querySelectorAll('.servico-card').forEach(card => {
     card.addEventListener('mouseenter', function() {
@@ -169,17 +149,6 @@ window.addEventListener('scroll', () => {
     if (hero) {
         hero.style.transform = `translateY(${scrolled * 0.5}px)`;
     }
-});
-
-// Add hover effect to gallery items
-document.querySelectorAll('.galeria-item').forEach(item => {
-    item.addEventListener('mouseenter', function() {
-        this.querySelector('.galeria-placeholder').style.transform = 'scale(1.1)';
-    });
-    
-    item.addEventListener('mouseleave', function() {
-        this.querySelector('.galeria-placeholder').style.transform = 'scale(1)';
-    });
 });
 
 // Lazy loading for images (when you add real images)
@@ -239,7 +208,7 @@ function openModal(element) {
     galleryImages = Array.from(document.querySelectorAll('.galeria-item img'));
     currentImageIndex = galleryImages.indexOf(img);
     
-    modalImg.src = img.src;
+    modalImg.src = img.dataset.full || img.src;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
@@ -260,11 +229,13 @@ function navigateImage(direction) {
     }
     
     const modalImg = document.getElementById('modalImage');
-    modalImg.src = galleryImages[currentImageIndex].src;
+    const img = galleryImages[currentImageIndex];
+    modalImg.src = img.dataset.full || img.src;
 }
 
 // Fechar modal com ESC
 document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('imageModal').classList.contains('active')) return;
     if (e.key === 'Escape') {
         closeModal();
     } else if (e.key === 'ArrowLeft') {

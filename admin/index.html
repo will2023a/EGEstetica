@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; form-action 'none'; base-uri 'none'">
+    <title>Painel | EG Estética Automotiva</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="topo" id="topo" hidden>
+        <strong>EG Estética</strong>
+        <nav>
+            <a href="../" target="_blank" rel="noopener">Ver site</a>
+            <button type="button" class="link" id="sair">Sair</button>
+        </nav>
+    </header>
+
+    <main>
+        <p id="aviso" class="aviso" role="status" hidden></p>
+
+        <form id="telaLogin" class="caixa estreita" hidden>
+            <h1>Painel da EG Estética</h1>
+            <label>E-mail <input type="email" id="email" autocomplete="username" required></label>
+            <label>Senha <input type="password" id="senha" autocomplete="current-password" required></label>
+            <button class="principal">Entrar</button>
+            <button type="button" class="link" id="esqueci">Esqueci a senha</button>
+        </form>
+
+        <form id="telaNovaSenha" class="caixa estreita" hidden>
+            <h1>Criar nova senha</h1>
+            <label>Nova senha (mínimo 10 caracteres)
+                <input type="password" id="novaSenha" autocomplete="new-password" minlength="10" required></label>
+            <button class="principal">Salvar senha</button>
+        </form>
+
+        <section id="telaAlbuns" hidden>
+            <h1>Álbuns</h1>
+            <form id="novoAlbum" class="linha">
+                <input id="nomeNovo" maxlength="80" placeholder="Nome do novo álbum" aria-label="Nome do novo álbum" required>
+                <button class="principal">Criar álbum</button>
+            </form>
+            <div id="importar" class="caixa" hidden>
+                <p>As fotos que já estavam no site ainda não foram trazidas para o painel.</p>
+                <button type="button" id="btnImportar">Importar para o álbum "Trabalhos"</button>
+            </div>
+            <ul id="listaAlbuns" class="albuns"></ul>
+
+            <form id="formWhats" class="caixa">
+                <h2>WhatsApp do site</h2>
+                <p>O formulário, o botão flutuante e o telefone do site usam este número.</p>
+                <label>Número com DDD <input type="tel" id="whats" inputmode="tel" placeholder="(51) 99999-9999" required></label>
+                <button class="principal">Salvar número</button>
+            </form>
+        </section>
+
+        <section id="telaAlbum" hidden>
+            <button type="button" class="link" id="voltar">← Álbuns</button>
+            <form id="editarAlbum" class="caixa">
+                <label>Nome <input id="albumNome" maxlength="80" required></label>
+                <label>Descrição (opcional) <textarea id="albumDescricao" maxlength="300" rows="2"></textarea></label>
+                <label class="marcar"><input type="checkbox" id="albumPublicado"> Mostrar no site</label>
+                <button class="principal">Salvar álbum</button>
+            </form>
+            <label class="enviar">Adicionar fotos
+                <input type="file" id="arquivos" accept="image/*" multiple></label>
+            <ul id="listaFotos" class="fotos"></ul>
+            <button type="button" class="perigo" id="apagarAlbum">Apagar álbum e todas as fotos</button>
+        </section>
+    </main>
+
+    <script src="supabase-2.120.0.js"></script>
+    <script src="../config.js"></script>
+    <script src="fotos-iniciais.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
