@@ -1141,3 +1141,19 @@ button.galeria-item:focus-visible {
         padding: 0 10px;
     }
 }
+
+/* Evita que o contato passe da largura da tela no celular */
+.contato-wrapper > * {
+    min-width: 0;
+}
+
+.info-item > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .contato-info {
+        padding: 2rem 1.5rem;
+    }
+}
