@@ -537,6 +537,64 @@ section {
     transform: scale(1.2);
 }
 
+/* Álbuns */
+button.galeria-item {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    font: inherit;
+    background: #34495e;
+}
+
+button.galeria-item:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.galeria-topo {
+    color: var(--text-light);
+    text-align: center;
+}
+
+.galeria-topo:not(:empty) {
+    margin-bottom: 2rem;
+}
+
+.galeria-topo h3 {
+    font-size: 1.6rem;
+    margin-top: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.album-legenda {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3rem 1.2rem 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: white;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.album-legenda strong,
+.album-legenda span {
+    display: block;
+}
+
+.album-legenda strong {
+    font-size: 1.15rem;
+}
+
+.contato-aviso:not(:empty) {
+    font-weight: 600;
+}
+
+.contato-aviso a {
+    color: #c0392b;
+}
+
 /* Modal */
 .modal {
     display: none;

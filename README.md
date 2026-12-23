@@ -124,3 +124,21 @@ Para dúvidas ou sugestões sobre o site, entre em contato através dos canais d
 
 **Desenvolvido para EG Estética Automotiva** 🚗✨
 # EGEstetica
+
+## 🖼️ Painel de fotos (`/admin/`)
+
+Álbuns, fotos e o número de WhatsApp ficam no Supabase. O painel fica em `/admin/`.
+
+1. Crie o projeto no Supabase e rode `supabase/001_galeria.sql` no SQL Editor.
+2. Em **Authentication > Users**, crie o usuário do admin com e-mail e senha.
+3. Dê acesso a ele no SQL Editor:
+   ```sql
+   insert into private.admins (user_id)
+   select id from auth.users where email = 'EMAIL_DO_ADMIN';
+   ```
+4. Em **Authentication > Sign In / Providers**, desligue novos cadastros.
+5. Em **Authentication > URL Configuration**, cadastre o endereço do site e o de `/admin/` (usado no "Esqueci a senha").
+6. Preencha `config.js` com a URL e a chave **publishable**. Nunca use a chave secreta.
+7. Entre no painel e toque em **Importar** para trazer as fotos antigas.
+
+Um álbum oculto some do site, mas quem já tiver o link direto de uma foto dele ainda consegue abri-la.
