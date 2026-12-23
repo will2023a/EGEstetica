@@ -129,7 +129,7 @@ Para dúvidas ou sugestões sobre o site, entre em contato através dos canais d
 
 Álbuns, fotos e o número de WhatsApp ficam no Supabase. O painel fica em `/admin/`.
 
-1. Crie o projeto no Supabase e rode `supabase/001_galeria.sql` no SQL Editor.
+1. Crie o projeto no Supabase e rode no SQL Editor, em ordem, os arquivos da pasta `supabase/`.
 2. Em **Authentication > Users**, crie o usuário do admin com e-mail e senha.
 3. Dê acesso a ele no SQL Editor:
    ```sql
@@ -138,7 +138,10 @@ Para dúvidas ou sugestões sobre o site, entre em contato através dos canais d
    ```
 4. Em **Authentication > Sign In / Providers**, desligue novos cadastros.
 5. Em **Authentication > URL Configuration**, cadastre o endereço do site e o de `/admin/` (usado no "Esqueci a senha").
-6. Preencha `config.js` com a URL e a chave **publishable**. Nunca use a chave secreta.
+6. Preencha `config.js` com a URL e a chave **publishable**. Nunca use a chave secreta. Troque também o endereço do Supabase na regra `Content-Security-Policy` de `index.html` e `admin/index.html`.
 7. Entre no painel e toque em **Importar** para trazer as fotos antigas.
 
 Um álbum oculto some do site, mas quem já tiver o link direto de uma foto dele ainda consegue abri-la.
+
+O "Esqueci a senha" só entrega e-mail ao admin depois de configurar um SMTP próprio no Supabase.
+Logado, o admin troca a senha em **Trocar senha**.
