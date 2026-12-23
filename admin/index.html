@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://jcnhrpfgjhtrjgkgtfwb.supabase.co; connect-src 'self' https://jcnhrpfgjhtrjgkgtfwb.supabase.co; form-action 'none'; base-uri 'none'">
     <title>Painel | EG Estética Automotiva</title>
     <link rel="stylesheet" href="admin.css">
 </head>
@@ -14,6 +14,7 @@
         <strong>EG Estética</strong>
         <nav>
             <a href="../" target="_blank" rel="noopener">Ver site</a>
+            <button type="button" class="link" id="trocarSenha">Trocar senha</button>
             <button type="button" class="link" id="sair">Sair</button>
         </nav>
     </header>
@@ -34,6 +35,7 @@
             <label>Nova senha (mínimo 10 caracteres)
                 <input type="password" id="novaSenha" autocomplete="new-password" minlength="10" required></label>
             <button class="principal">Salvar senha</button>
+            <button type="button" class="link" id="cancelarSenha">Cancelar</button>
         </form>
 
         <section id="telaAlbuns" hidden>

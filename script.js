@@ -233,6 +233,15 @@ function navigateImage(direction) {
     modalImg.src = img.dataset.full || img.src;
 }
 
+// Cliques da galeria fixa e dos botões da janela
+document.getElementById('galeriaGrade').addEventListener('click', (e) => {
+    const item = e.target.closest('div.galeria-item');
+    if (item) openModal(item);
+});
+document.querySelector('.modal-close').addEventListener('click', closeModal);
+document.querySelector('.modal-prev').addEventListener('click', () => navigateImage(-1));
+document.querySelector('.modal-next').addEventListener('click', () => navigateImage(1));
+
 // Fechar modal com ESC
 document.addEventListener('keydown', function(e) {
     if (!document.getElementById('imageModal').classList.contains('active')) return;

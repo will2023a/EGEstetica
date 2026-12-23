@@ -622,6 +622,9 @@ button.galeria-item:focus-visible {
 }
 
 .modal-close {
+    background: none;
+    border: 0;
+    line-height: 1;
     position: absolute;
     top: 20px;
     right: 40px;

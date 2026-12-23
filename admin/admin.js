@@ -293,6 +293,12 @@
             avisar('Senha alterada.');
         }, 'Não foi possível trocar a senha.');
     });
+    $('trocarSenha').addEventListener('click', () => { if (!ocupado) mostrar('telaNovaSenha'); });
+    $('cancelarSenha').addEventListener('click', () => executar(async () => {
+        $('novaSenha').value = '';
+        recuperando = false;
+        await entrar();
+    }, 'Não foi possível voltar.'));
     $('sair').addEventListener('click', () => executar(async () => {
         await sb.auth.signOut();
         atual = null;
